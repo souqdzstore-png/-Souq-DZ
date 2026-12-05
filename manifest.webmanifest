@@ -1,0 +1,20 @@
+{
+  "name": "Souq DZ | سوق الجزائر",
+  "short_name": "Souq DZ",
+  "description": "منصة جزائرية للبيع والشراء والإعلانات وخدمات الربح التجريبية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#f85606",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
