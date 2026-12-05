@@ -1,1 +1,150 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souq DZ - سوق الجزائر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
+header{background:#fff;padding:15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #ddd}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:25px;font-weight:bold;color:#e64b20}
+.logo span{color:#222}
+.search{display:flex;margin-top:14px}
+.search input{flex:1;padding:13px;border:1px solid #ddd;border-radius:8px}
+.search button{background:#e64b20;color:white;border:0;padding:12px 18px;border-radius:8px}
+nav{display:flex;overflow:auto;gap:10px;padding:12px;background:white}
+nav button{white-space:nowrap;border:0;background:#f2f2f2;padding:10px 15px;border-radius:20px}
+.hero{margin:14px;background:linear-gradient(120deg,#e64b20,#ff9a42);color:white;padding:28px 18px;border-radius:12px}
+.hero h2{font-size:25px;margin:0 0 10px}
+.container{padding:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border-radius:10px;overflow:hidden;padding-bottom:12px}
+.product img{width:100%;height:150px;object-fit:cover;background:#eee}
+.product h3{font-size:14px;padding:0 10px;height:35px}
+.price{color:#e64b20;font-weight:bold;padding:0 10px}
+.product button{margin:8px 10px 0;width:calc(100% - 20px);padding:10px;border:0;border-radius:7px;background:#e64b20;color:white}
+.add{background:white;padding:15px;border-radius:10px;margin-top:20px}
+.add input,.add select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px}
+.add button{width:100%;padding:12px;background:#16834a;color:white;border:0;border-radius:7px}
+footer{text-align:center;padding:25px;color:#777}
+.cart{background:#222;color:white;border:0;border-radius:20px;padding:10px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">Souq <span>DZ</span></div>
+<button class="cart" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button>
+</div>
+<div class="search">
+<input id="search" placeholder="ابحث عن منتج...">
+<button onclick="searchProducts()">بحث</button>
+</div>
+</header>
+
+<nav>
+<button onclick="filter('الكل')">الكل</button>
+<button onclick="filter('هواتف')">📱 هواتف</button>
+<button onclick="filter('إلكترونيات')">💻 إلكترونيات</button>
+<button onclick="filter('ملابس')">👕 ملابس</button>
+<button onclick="filter('منزل')">🏠 المنزل</button>
+<button onclick="filter('سيارات')">🚗 السيارات</button>
+</nav>
+
+<div class="hero">
+<h2>مرحبا بك في Souq DZ 🇩🇿</h2>
+<p>تسوق كل ما تحتاجه بأسعار مناسبة في الجزائر</p>
+<strong>اكتشف منتجات جديدة كل يوم</strong>
+</div>
+
+<main class="container">
+<div class="section-title">
+<h3>🔥 أحدث المنتجات</h3>
+</div>
+<div class="products" id="products"></div>
+
+<div class="add">
+<h3>➕ أضف منتجك للبيع</h3>
+<input id="pname" placeholder="اسم المنتج">
+<input id="pprice" type="number" placeholder="السعر بالدينار">
+<select id="pcat">
+<option>هواتف</option>
+<option>إلكترونيات</option>
+<option>ملابس</option>
+<option>منزل</option>
+<option>سيارات</option>
+</select>
+<input id="pimage" placeholder="رابط صورة المنتج">
+<button onclick="addProduct()">نشر المنتج</button>
+</div>
+</main>
+
+<footer>
+Souq DZ © 2026<br>
+سوق الجزائر الإلكتروني
+</footer>
+
+<script>
+let items=[
+{name:"هاتف ذكي",price:45000,cat:"هواتف",img:"https://placehold.co/400x300?text=Phone"},
+{name:"سماعات لاسلكية",price:3500,cat:"إلكترونيات",img:"https://placehold.co/400x300?text=Headphones"},
+{name:"ساعة يد",price:2800,cat:"إلكترونيات",img:"https://placehold.co/400x300?text=Watch"},
+{name:"حذاء رياضي",price:5200,cat:"ملابس",img:"https://placehold.co/400x300?text=Shoes"},
+{name:"مصباح منزلي",price:1800,cat:"منزل",img:"https://placehold.co/400x300?text=Lamp"},
+{name:"إكسسوارات سيارة",price:2200,cat:"سيارات",img:"https://placehold.co/400x300?text=Car"}
+];
+let cart=[];
+let current="الكل";
+
+function render(){
+let list=items.filter(p=>
+(current==="الكل"||p.cat===current)&&
+p.name.includes(document.getElementById("search").value.trim())
+);
+document.getElementById("products").innerHTML=list.map((p,i)=>`
+<div class="product">
+<img src="${safe(p.img)}" onerror="this.src='https://placehold.co/400x300?text=Souq+DZ'">
+<h3>${safe(p.name)}</h3>
+<div class="price">${Number(p.price).toLocaleString("ar-DZ")} دج</div>
+<button onclick="addCart('${safe(p.name)}',${Number(p.price)})">أضف إلى السلة</button>
+</div>`).join("")||"<p>لا توجد منتجات</p>";
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function filter(c){current=c;render()}
+function searchProducts(){render()}
+function addCart(name,price){
+cart.push({name,price});
+document.getElementById("count").textContent=cart.length;
+alert("تمت إضافة المنتج إلى السلة");
+}
+function showCart(){
+if(!cart.length){alert("السلة فارغة");return}
+alert("السلة:\n"+cart.map(x=>x.name+" - "+x.price+" دج").join("\n")+
+"\nالمجموع: "+cart.reduce((s,x)=>s+x.price,0)+" دج");
+}
+function addProduct(){
+let name=document.getElementById("pname").value.trim();
+let price=Number(document.getElementById("pprice").value);
+let cat=document.getElementById("pcat").value;
+let img=document.getElementById("pimage").value.trim();
+if(!name||!price||price<1){alert("أدخل اسم المنتج والسعر الصحيح");return}
+items.unshift({name,price,cat,img:img||"https://placehold.co/400x300?text=Product"});
+document.getElementById("pname").value="";
+document.getElementById("pprice").value="";
+document.getElementById("pimage").value="";
+current="الكل";
+render();
+alert("تمت إضافة المنتج في هذه الصفحة");
+}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
