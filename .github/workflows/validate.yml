@@ -1,0 +1,55 @@
+name: Validate Souq DZ
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check embedded JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No script blocks found in index.html');
+          scripts.forEach((match, index) => {
+            const file = `/tmp/souq-inline-${index}.js`;
+            fs.writeFileSync(file, match[1]);
+            console.log(`Extracted script ${index + 1}: ${match[1].length} characters`);
+          });
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(x => x[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          console.log(`Checked ${ids.length} unique HTML IDs`);
+          NODE
+          for file in /tmp/souq-inline-*.js; do node --check "$file"; done
+      - name: Check service worker syntax
+        run: node --check sw.js
+      - name: Validate web app manifest
+        run: node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest','utf8')); console.log('Manifest JSON is valid')"
+      - name: Verify key Souq DZ features
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const checks = [
+            ['VIP one-week package', /أسبوع واحد[\\s\\S]{0,100}500/],
+            ['VIP monthly package', /شهر واحد[\\s\\S]{0,100}1000/],
+            ['VIP admin review', /id="adminVipRequests"/],
+            ['VIP CSV export', /function exportVipRequests\\(/],
+            ['Daily reward is separate', /souqdz_daily_points/],
+            ['Minimum payout notice', /900/],
+          ];
+          const failed = checks.filter(([name, pattern]) => !pattern.test(html)).map(([name]) => name);
+          for (const [name, pattern] of checks) console.log((pattern.test(html) ? 'PASS ' : 'FAIL ') + name);
+          if (failed.length) throw new Error('Missing features: ' + failed.join(', '));
+          NODE
