@@ -16,6 +16,8 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 @media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:135px}}@media(max-width:560px){.head{flex-wrap:wrap;gap:9px}.search{order:3;flex-basis:100%}.logo{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card img{height:125px}.hero{padding:20px 15px}.hero .emoji{font-size:42px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.adlist{grid-template-columns:1fr}}
 
 .admin-toggle{display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #ddd;border-radius:8px;background:#222;color:#fff;font-weight:bold}.admin{display:none}.admin.open{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.stat{background:#fff7f2;border:1px solid #ffe0cf;padding:12px;border-radius:9px}.stat b{display:block;color:#e94f08;font-size:20px}.admin-list{display:grid;gap:9px;margin-top:12px}.admin-item{border:1px solid #eee;border-radius:8px;padding:12px;background:#fff}.admin-item button{border:0;border-radius:6px;padding:8px 10px;margin:6px 4px 0 0}.approve{background:#e5f6eb;color:#13733e}.reject{background:#ffeded;color:#b42318}.smallnote{font-size:12px;color:#777;line-height:1.7}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.walletbox{background:linear-gradient(120deg,#173d2c,#247a4c);color:#fff;border-radius:12px;padding:17px}.walletbox b{font-size:25px;display:block;margin:7px 0}.wallet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.wallet-actions button{border:0;border-radius:8px;padding:10px 13px;font-weight:bold}.wallet-light{background:#fff;color:#17613a}.wallet-dark{background:#e8f6ed;color:#17613a}.reward-note{background:#fff8e8;border:1px solid #f4dfaa;padding:11px;border-radius:8px;font-size:12px;line-height:1.8;margin-top:10px}
 </style>
 </head>
 <body>
@@ -29,6 +31,24 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 <section class="panel"><h2>🎮 الألعاب والتطبيقات</h2><div class="muted">اعرض لعبتك أو تطبيقك أو شارك رابط التحميل الرسمي.</div><div class="fields"><input id="aname" placeholder="اسم اللعبة أو التطبيق"><select id="atype"><option>ألعاب</option><option>تطبيقات</option></select><input id="alink" class="wide" placeholder="رابط التحميل أو الموقع الرسمي https://..."><input id="aimage" class="wide" placeholder="رابط صورة أو شعار (اختياري)"><button class="green wide" onclick="addApp()">إضافة إلى الدليل</button></div></section>
 <section class="panel"><h2>📣 أعلن معنا — إعلان مدفوع</h2><div class="muted">للأفراد وأصحاب المحلات والشركات والمستخدمين. أرسل طلب إعلان ليتم مراجعته والتواصل معك لتأكيد السعر وطريقة الدفع.</div><div class="fields"><input id="adowner" placeholder="اسم الشخص أو الشركة"><input id="adcontact" placeholder="رقم الهاتف أو واتساب"><input id="adtitle" placeholder="عنوان الإعلان"><select id="adtype"><option>إعلان فردي</option><option>إعلان شركة</option><option>إعلان متجر أو محل</option><option>إعلان مستخدم</option></select><input id="adurl" class="wide" placeholder="رابط الإعلان أو الصفحة (اختياري)"><input id="adimage" class="wide" placeholder="رابط صورة الإعلان"><select id="adduration" class="wide"><option value="7">مدة الإعلان: 7 أيام</option><option value="15">مدة الإعلان: 15 يوماً</option><option value="30">مدة الإعلان: 30 يوماً</option></select><textarea id="addesc" class="wide" placeholder="اكتب تفاصيل الإعلان"></textarea><button class="orange wide" onclick="sendAd()">إرسال طلب الإعلان</button></div><p class="muted">تنبيه: إرسال الطلب لا يعني نشر الإعلان أو خصم مبلغ. الدفع الإلكتروني وتأكيد الطلب يحتاجان إلى إعداد بوابة دفع وإدارة إعلانات آمنة.</p><div id="adrequests" class="muted"></div></section>
 
+
+<section class="panel" id="userEarn">
+<h2>🎁 اربح مع Souq DZ</h2>
+<p class="muted">شارك المتجر، سوّق المنتجات، واعرض منتجاتك للبيع. تابع نقاطك وطلبات السحب من حسابك.</p>
+<div class="walletbox"><div>رصيد المكافآت التجريبي</div><b id="userPoints">0 نقطة</b><div class="smallnote" style="color:#e4f4e9">معرّفك: <span id="myCode"></span></div><div class="wallet-actions"><button class="wallet-light" onclick="shareInvite()">مشاركة رابط الدعوة</button><button class="wallet-dark" onclick="copyInvite()">نسخ رابط الدعوة</button></div></div>
+<div class="fields">
+<input id="referrerCode" placeholder="رمز دعوة صديقك (إن وجد)">
+<button class="green" onclick="submitReferral()">تسجيل دعوة صديق</button>
+<input id="userAffiliateUrl" class="wide" placeholder="ضع رابط المنتج الذي تريد تسويقه https://...">
+<button class="green wide" onclick="makeAffiliateLink()">إنشاء رابط تسويق للمشاركة</button>
+<input id="payoutMethod" placeholder="وسيلة الاستلام المتاحة (تحددها الإدارة)">
+<input id="payoutDetails" placeholder="معلومات التواصل لاستلام الأرباح">
+<input id="payoutAmount" type="number" min="1" placeholder="عدد النقاط المطلوب تحويلها">
+<button class="orange" onclick="requestPayout()">طلب مراجعة سحب المكافآت</button>
+</div>
+<div id="myRewardHistory" class="admin-list"></div>
+<div class="reward-note">مهم: النقاط والدعوات وطلبات السحب في هذه النسخة تجريبية ومحفوظة على هذا الجهاز فقط. لا توجد تحويلات مالية تلقائية. تُضاف المكافآت بعد التحقق من دعوة حقيقية أو عملية بيع مؤكدة، ويجب إعلان شروط المكافآت ومصدر تمويلها قبل إطلاقها.</div>
+</section>
 <section class="panel" id="earn">
 <h2>💰 خدمات الربح في Souq DZ</h2>
 <div class="muted">هذه طلبات أولية تجريبية؛ لا يتم تحصيل أي مبلغ تلقائياً.</div>
@@ -113,4 +133,17 @@ el("totalIncome").textContent=incomeRecords.reduce((n,x)=>n+Number(x.amount||0),
 el("incomeList").innerHTML=incomeRecords.length?incomeRecords.map(x=>item({name:x.type+" — "+x.amount+" دج",desc:x.note||"دخل مسجل"},"")).join(""):'<div class="muted">لم تسجل أي إيرادات بعد.</div>'}
 
 document.getElementById("search").addEventListener("input",renderAll);renderAll();renderAdmin();
+let rewardUser=localStorage.getItem("souqdz_user_code");
+if(!rewardUser){rewardUser="SQ"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("souqdz_user_code",rewardUser)}
+let referrals=load("souqdz_referrals",[]),payoutRequests=load("souqdz_payouts",[]),rewardPoints=Number(localStorage.getItem("souqdz_points")||0);
+function saveRewards(){localStorage.setItem("souqdz_referrals",JSON.stringify(referrals));localStorage.setItem("souqdz_payouts",JSON.stringify(payoutRequests));localStorage.setItem("souqdz_points",String(rewardPoints))}
+function inviteUrl(){return location.origin+location.pathname+"?ref="+encodeURIComponent(rewardUser)}
+function copyInvite(){const url=inviteUrl();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert("تم نسخ رابط الدعوة."),()=>prompt("انسخ رابط الدعوة:",url))}else prompt("انسخ رابط الدعوة:",url)}
+function shareInvite(){const url=inviteUrl();if(navigator.share){navigator.share({title:"انضم إلى Souq DZ",text:"اكتشف سوق الجزائر Souq DZ عبر رابط دعوتي:",url}).catch(()=>{})}else copyInvite()}
+function submitReferral(){const code=document.getElementById("referrerCode").value.trim().toUpperCase();if(!code){alert("أدخل رمز دعوة صديقك.");return}if(code===rewardUser){alert("لا يمكنك استخدام رمز دعوتك لنفسك.");return}referrals.push({code,owner:rewardUser,status:"بانتظار التحقق",date:Date.now()});saveRewards();document.getElementById("referrerCode").value="";renderRewards();alert("سُجل طلب الدعوة للمراجعة. لا تُمنح نقاط قبل التحقق من مستخدم جديد حقيقي.")}
+function makeAffiliateLink(){const url=document.getElementById("userAffiliateUrl").value.trim();if(!validUrl(url)){alert("أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://");return}const out=url+(url.includes("?")?"&":"?")+"souqref="+encodeURIComponent(rewardUser);prompt("انسخ رابط التسويق. تتبع المبيعات يحتاج ربطاً بالخادم:",out)}
+function requestPayout(){const method=document.getElementById("payoutMethod").value.trim(),details=document.getElementById("payoutDetails").value.trim(),amount=Number(document.getElementById("payoutAmount").value);if(!method||!details||!Number.isInteger(amount)||amount<1){alert("أدخل وسيلة الاستلام ومعلومات التواصل وعدد النقاط.");return}if(amount>rewardPoints){alert("رصيدك غير كافٍ. لا يمكن طلب أكثر من رصيدك الحالي.");return}payoutRequests.push({user:rewardUser,method,details,amount,status:"بانتظار المراجعة",date:Date.now()});saveRewards();["payoutMethod","payoutDetails","payoutAmount"].forEach(id=>document.getElementById(id).value="");renderRewards();alert("تم إرسال طلب المراجعة محلياً، وليس تحويل الأموال.");}
+function renderRewards(){const p=document.getElementById("userPoints");if(!p)return;document.getElementById("myCode").textContent=rewardUser;p.textContent=rewardPoints.toLocaleString("ar-DZ")+" نقطة";const mine=referrals.filter(x=>x.owner===rewardUser),pay=payoutRequests.filter(x=>x.user===rewardUser);document.getElementById("myRewardHistory").innerHTML='<div class="admin-item"><b>دعواتك المسجلة: '+mine.length+'</b><div class="muted">'+mine.map(x=>esc(x.code)+" — "+esc(x.status)).join("<br>")+'</div></div>'+pay.map(x=>'<div class="admin-item">طلب سحب '+x.amount+' نقطة — '+esc(x.status)+'</div>').join("");}
+
+renderRewards();
 </script></body></html>
