@@ -63,13 +63,13 @@ body.modal-open{overflow:hidden}
 <body>
 
 <header><div class="head"><div class="logo">Souq <span>DZ</span></div><div class="search"><input id="search" placeholder="ابحث عن منتج..."><button onclick="renderAll()">بحث</button></div><button class="cart" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button></div>
-<nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button><button type="button" onclick="openAdGallery()">🖼️ صور الإعلانات</button></nav></header>
+<nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button></nav></header>
 <main>
 
 
-<section class="sell-modal" id="adGallery" aria-hidden="true"><div class="sell-modal-card"><div class="sell-modal-head"><div><h2>🖼️ صور وإعلانات Souq DZ</h2><div class="muted">شاهد الإعلانات الممولة المعتمدة.</div></div><button type="button" class="sell-close" onclick="closeAdGallery()" aria-label="إغلاق">×</button></div><section class="ad-ticker" aria-label="الإعلانات المتحركة"><div class="ad-ticker-label">📢 إعلانات</div><div class="ad-ticker-window" id="adTickerWindow"><div class="ad-ticker-empty">مساحتك الإعلانية هنا — <a href="#adrequest" style="color:#e94f08;font-weight:bold">اطلب إعلانك الآن</a></div></div></section><div id="adGalleryCards" class="grid"></div></div></section>
+<section class="sell-modal" id="adGallery" aria-hidden="true"><div class="sell-modal-card"><div class="sell-modal-head"><div><h2>🖼️ الإعلانات في Souq DZ</h2><div class="muted">شاهد الإعلانات الممولة المعتمدة واطلب مساحتك الإعلانية.</div></div><button type="button" class="sell-close" onclick="closeAdGallery()" aria-label="إغلاق">×</button></div><button type="button" class="orange" style="width:100%;border-radius:9px;margin:4px 0 14px" onclick="closeAdGallery();openAdModal()">📢 اطلب مساحة إعلانية</button><div id="adGalleryCards" class="grid"></div></div></section>
 <section class="hero"><div><h1>مرحبا بك في Souq DZ 🇩🇿</h1><p>سوق الجزائر للبيع والشراء والإعلانات وفرص الربح.</p><button onclick="openSellModal()">أضف منتجك الآن</button></div><div class="emoji">🛍️</div></section>
-
+<section class="ad-ticker" aria-label="الإعلانات المتحركة"><div class="ad-ticker-label">📢 إعلانات ممولة</div><div class="ad-ticker-window" id="adTickerWindow"><div class="ad-ticker-empty">مساحتك الإعلانية هنا — <a href="#" onclick="openAdModal();return false" style="color:#e94f08;font-weight:bold">اطلب إعلانك الآن</a></div></div></section>
 <div class="heading"><h2>🔥 أحدث المنتجات</h2><span class="muted">الأسعار بالدينار الجزائري</span></div><section id="products" class="grid"></section>
 
 <section class="sell-modal" id="sell" aria-hidden="true"><div class="sell-modal-card"><div class="sell-modal-head"><div><h2>➕ أضف منتجك للبيع</h2><div class="muted">اعرض منتجك على زبائن Souq DZ بسهولة.</div></div><button type="button" class="sell-close" onclick="closeSellModal()" aria-label="إغلاق">×</button></div><div class="muted">أدخل معلومات المنتج. سيُحفظ في هذا المتصفح في النسخة التجريبية.</div><div class="fields"><input id="pname" placeholder="اسم المنتج"><input id="pprice" type="number" min="1" placeholder="السعر بالدينار"><select id="pcat"><option>هواتف</option><option>إلكترونيات</option><option>ملابس</option><option>منزل</option><option>سيارات</option></select><input id="pcity" placeholder="الولاية / المدينة"><label class="wide">📷 صورة المنتج من المعرض<input id="pimage" type="file" accept="image/*" class="wide"></label><button class="green wide" onclick="addProduct()">نشر المنتج</button></div></div></section>
@@ -138,7 +138,7 @@ body.modal-open{overflow:hidden}
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>الرئيسية</button>
 <button type="button" class="bottom-sell" onclick="openSellModal()"><span>＋</span>أضف منتجك للبيع</button>
-<button type="button" onclick="openEarnModal()"><span>💰</span>خدمات الربح</button><button type="button" onclick="openAdModal()"><span>📢</span>اطلب إعلاناً</button>
+<button type="button" onclick="openEarnModal()"><span>💰</span>خدمات الربح</button><button type="button" onclick="openAdGallery()"><span>📢</span>الإعلانات</button>
 <button type="button" onclick="showCart()"><span>🛒</span>السلة</button>
 </nav>
 <script>
