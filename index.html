@@ -90,13 +90,13 @@ body.modal-open{overflow:hidden}
 <button class="green" onclick="submitReferral()">تسجيل دعوة صديق</button>
 <input id="userAffiliateUrl" class="wide" placeholder="ضع رابط المنتج الذي تريد تسويقه https://...">
 <button class="green wide" onclick="makeAffiliateLink()">إنشاء رابط تسويق للمشاركة</button>
-<input id="payoutMethod" placeholder="وسيلة الاستلام المتاحة (تحددها الإدارة)">
-<input id="payoutDetails" placeholder="معلومات التواصل لاستلام الأرباح">
+<select id="payoutMethod"><option value="">اختر طريقة السحب</option><option value="CCP">CCP — الحساب البريدي الجاري</option><option value="BaridiMob">BaridiMob</option></select>
+<input id="payoutDetails" placeholder="بيانات الاستلام المطلوبة (لا تكتب كلمة المرور أو رمز OTP)">
 <input id="payoutAmount" type="number" min="900" step="1" placeholder="مبلغ السحب بالدينار (الحد الأدنى 900 دج)">
 <button class="orange" onclick="requestPayout()">طلب مراجعة سحب المكافآت</button>
 </div>
 <div id="myRewardHistory" class="admin-list"></div>
-<div class="reward-note">شروط المكافآت والسحب: مكافأة ترحيب 500 دج للمشترك الجديد بعد نشاط حقيقي والتحقق من الحساب، وليست قابلة للسحب فور التسجيل. الحد الأدنى لطلب السحب 900 دج، عبر CCP أو BaridiMob بعد تفعيل وسيلة الدفع ومراجعة الطلب. تنبيه: هذه النسخة تجريبية؛ الرصيد والطلبات محفوظة على هذا الجهاز فقط، ولا توجد حالياً تحويلات مالية حقيقية أو حسابات موحدة. لن تُصرف مكافآت نقدية قبل توفير مصدر تمويل وربط نظام دفع آمن.</div>
+<div class="reward-note">شروط المكافآت والسحب: مكافأة ترحيب 500 دج للمشترك الجديد بعد نشاط حقيقي والتحقق من الحساب، وليست قابلة للسحب فور التسجيل. الحد الأدنى لطلب السحب 900 دج، اختر CCP أو BaridiMob. لا تطلب كلمة مرور BaridiMob أو رمز OTP من المستخدم أبداً. تنبيه: هذه النسخة تجريبية؛ الرصيد والطلبات محفوظة على هذا الجهاز فقط، ولا توجد حالياً تحويلات مالية حقيقية أو حسابات موحدة. لن تُصرف مكافآت نقدية قبل توفير مصدر تمويل وربط نظام دفع آمن.</div>
 </section>
 <section class="panel" id="earn" style="margin-top:14px">
 <h2>💰 خدمات الربح في Souq DZ</h2>
