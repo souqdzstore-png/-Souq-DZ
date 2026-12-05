@@ -32,6 +32,18 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 @keyframes adTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ad-ticker-track{animation:none}}
 
+
+.earn-hub{margin:16px 0;background:#fff;border:1px solid #e9e9e9;border-radius:13px;padding:16px}
+.earn-hub-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.earn-hub-head h2{margin:0;font-size:20px}
+.earn-hub-head p{margin:6px 0 0;color:#777;font-size:13px}
+.earn-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
+.earn-hub-link{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #eee;border-radius:10px;background:#fffaf6;color:#222;text-decoration:none}
+.earn-hub-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;background:#ffeadf;border-radius:11px;font-size:23px}
+.earn-hub-link b{display:block;color:#e94f08;margin-bottom:4px}
+.earn-hub-link small{color:#777;line-height:1.5}
+@media(max-width:560px){.earn-hub-grid{grid-template-columns:1fr}}
+
 .add-fab{position:fixed;bottom:22px;left:20px;z-index:20;width:58px;height:58px;border:0;border-radius:50%;background:#f85606;color:#fff;font-size:36px;line-height:1;box-shadow:0 4px 14px #0003;display:flex;align-items:center;justify-content:center}.add-fab:active{transform:scale(.95)}
 </style>
 </head>
@@ -41,6 +53,7 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 <nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button><button onclick="choose('ألعاب',this)">🎮 ألعاب</button><button onclick="choose('تطبيقات',this)">📲 تطبيقات</button></nav></header>
 <main>
 <section class="ad-ticker" aria-label="الإعلانات المتحركة"><div class="ad-ticker-label">📢 إعلانات</div><div class="ad-ticker-window" id="adTickerWindow"><div class="ad-ticker-empty">مساحتك الإعلانية هنا — <a href="#adrequest" style="color:#e94f08;font-weight:bold">اطلب إعلانك الآن</a></div></div></section>
+<section class="earn-hub" id="earnHub"><div class="earn-hub-head"><div><h2>💰 خدمات الربح في Souq DZ</h2><p>اختر الخدمة المناسبة لك، سواء كنت مستخدماً أو صاحب شركة أو بائعاً.</p></div><span class="tag">فرص الربح</span></div><div class="earn-hub-grid"><a class="earn-hub-link" href="#userEarn"><span class="earn-hub-icon">🎁</span><span><b>اربح كمستخدم</b><small>الدعوات، التسويق، المكافآت وطلبات مراجعة السحب.</small></span></a><a class="earn-hub-link" href="#earn"><span class="earn-hub-icon">🏪</span><span><b>خدمات ربح البائعين والشركاء</b><small>متجر مميز، التسويق بالعمولة وتسجيل عمولات البيع.</small></span></a><a class="earn-hub-link" href="#adrequest"><span class="earn-hub-icon">📢</span><span><b>اطلب إعلاناً مدفوعاً</b><small>للشركات والمحلات والأشخاص وأصحاب المشاريع.</small></span></a><a class="earn-hub-link" href="#sell"><span class="earn-hub-icon">🛍️</span><span><b>بع منتجاتك</b><small>أضف منتجك واعرضه للبيع في السوق.</small></span></a></div></section>
 <section class="hero"><div><h1>مرحبا بك في Souq DZ 🇩🇿</h1><p>سوق الجزائر للبيع والشراء والإعلانات والتطبيقات والألعاب.</p><button onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">أضف منتجك الآن</button></div><div class="emoji">🛍️</div></section>
 
 <div class="heading"><h2>🔥 أحدث المنتجات</h2><span class="muted">الأسعار بالدينار الجزائري</span></div><section id="products" class="grid"></section>
