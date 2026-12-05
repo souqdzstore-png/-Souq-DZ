@@ -94,8 +94,8 @@ body.modal-open{overflow:hidden}
 
 <section class="sell-modal" id="earnModal" aria-hidden="true"><div class="sell-modal-card"><div class="sell-modal-head"><div><h2>💰 خدمات الربح</h2><div class="muted">اختر طريقة الربح المناسبة لك.</div></div><button type="button" class="sell-close" onclick="closeEarnModal()" aria-label="إغلاق">×</button></div><section class="panel" id="userEarn" style="margin-top:0">
 <h2>🎁 اربح مع Souq DZ</h2>
-<p class="muted">عند إنشاء حساب جديد: مكافأة ترحيب 500 دج تُضاف إلى رصيد التسوق داخل Souq DZ. تستعمل لشراء المنتجات أو تفعيل ميزات VIP والتخفيضات، ولا تُسحب نقداً ولا تُحوّل. أرباح المهام منفصلة عنها.</p>
-<div class="walletbox"><div>🎁 مكافأة التسجيل — رصيد شراء غير قابل للسحب</div><b>500 دج</b><div class="smallnote" style="color:#e4f4e9">للشراء من المتجر أو تفعيل ميزات VIP أو الاستفادة من التخفيضات. لا يمكن تحويلها أو سحبها.</div><div style="border-top:1px solid #ffffff55;margin-top:12px;padding-top:10px">رصيد أرباح المهام (نسخة تجريبية): <strong id="userPoints">0 نقطة</strong></div><div class="smallnote" style="color:#e4f4e9">معرّفك: <span id="myCode"></span></div><div class="wallet-actions"><button class="wallet-light" onclick="shareInvite()">مشاركة رابط الدعوة</button><button class="wallet-dark" onclick="copyInvite()">نسخ رابط الدعوة</button></div></div>
+<p class="muted">عند إنشاء حساب جديد: مكافأة ترحيب 500 دج تُضاف إلى رصيد التسوق داخل Souq DZ. تستعمل لشراء المنتجات فقط، ولا تستعمل لشراء VIP أو أي عضوية مدفوعة، ولا تُسحب نقداً ولا تُحوّل. أرباح المهام منفصلة عنها.</p>
+<div class="walletbox"><div>🎁 مكافأة التسجيل — رصيد شراء غير قابل للسحب</div><b>500 دج</b><div class="smallnote" style="color:#e4f4e9">للشراء من المنتجات المعروضة في المتجر فقط. لا يمكن استعمالها لشراء VIP أو عضوية مدفوعة. لا يمكن تحويلها أو سحبها.</div><div style="border-top:1px solid #ffffff55;margin-top:12px;padding-top:10px">رصيد أرباح المهام (نسخة تجريبية): <strong id="userPoints">0 نقطة</strong></div><div class="smallnote" style="color:#e4f4e9">معرّفك: <span id="myCode"></span></div><div class="wallet-actions"><button class="wallet-light" onclick="shareInvite()">مشاركة رابط الدعوة</button><button class="wallet-dark" onclick="copyInvite()">نسخ رابط الدعوة</button></div></div>
 <div class="panel" style="margin:14px 0;background:#f8fbf8">
 <h3>🪙 اربح من مهام بسيطة</h3>
 <p class="muted">أنجز مهاماً حقيقية وأرسلها للمراجعة. لا تُضاف أي مكافأة إلا بعد التحقق وتوفر تمويلها.</p>
@@ -119,7 +119,7 @@ body.modal-open{overflow:hidden}
 <button class="orange" onclick="requestPayout()">طلب مراجعة سحب أرباح المهام</button>
 </div>
 <div id="myRewardHistory" class="admin-list"></div>
-<div class="reward-note">مكافأة التسجيل 500 دج هي رصيد شراء داخل التطبيق فقط: لا تُسحب نقداً ولا تُحوّل، ويمكن استعمالها للمنتجات أو ميزات VIP أو التخفيضات. أرباح المهام منفصلة، والحد الأدنى للسحب منها 900 دج عبر CCP أو BaridiMob بعد تفعيل نظام الدفع والتحقق. لا تطلب كلمة مرور BaridiMob أو رمز OTP أبداً. تنبيه: هذه نسخة تجريبية؛ البيانات محفوظة على هذا الجهاز فقط، ولا توجد حالياً حسابات موحدة أو تحويلات مالية حقيقية. يلزم خادم آمن ونظام دفع قبل إطلاق المكافآت والسحب فعلياً.</div>
+<div class="reward-note">مكافأة التسجيل 500 دج هي رصيد شراء داخل التطبيق فقط: لا تُسحب نقداً ولا تُحوّل، ويمكن استعمالها لشراء المنتجات فقط، ولا يمكن استعمالها لشراء VIP أو عضوية مدفوعة. أرباح المهام منفصلة، والحد الأدنى للسحب منها 900 دج عبر CCP أو BaridiMob بعد تفعيل نظام الدفع والتحقق. لا تطلب كلمة مرور BaridiMob أو رمز OTP أبداً. تنبيه: هذه نسخة تجريبية؛ البيانات محفوظة على هذا الجهاز فقط، ولا توجد حالياً حسابات موحدة أو تحويلات مالية حقيقية. يلزم خادم آمن ونظام دفع قبل إطلاق المكافآت والسحب فعلياً.</div>
 </section>
 <section class="panel" id="earn" style="margin-top:14px">
 <h2>💰 خدمات الربح في Souq DZ</h2>
