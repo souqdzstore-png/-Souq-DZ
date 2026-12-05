@@ -96,6 +96,16 @@ body.modal-open{overflow:hidden}
 <h2>🎁 اربح مع Souq DZ</h2>
 <p class="muted">عند إنشاء حساب جديد: مكافأة ترحيب 500 دج تُضاف إلى رصيد التسوق داخل Souq DZ. تستعمل لشراء المنتجات فقط، ولا تستعمل لشراء VIP أو أي عضوية مدفوعة، ولا تُسحب نقداً ولا تُحوّل. أرباح المهام منفصلة عنها.</p>
 <div class="walletbox"><div>🎁 مكافأة التسجيل — رصيد شراء غير قابل للسحب</div><b>500 دج</b><div class="smallnote" style="color:#e4f4e9">للشراء من المنتجات المعروضة في المتجر فقط. لا يمكن استعمالها لشراء VIP أو عضوية مدفوعة. لا يمكن تحويلها أو سحبها.</div><div style="border-top:1px solid #ffffff55;margin-top:12px;padding-top:10px">رصيد أرباح المهام (نسخة تجريبية): <strong id="userPoints">0 نقطة</strong></div><div class="smallnote" style="color:#e4f4e9">معرّفك: <span id="myCode"></span></div><div class="wallet-actions"><button class="wallet-light" onclick="shareInvite()">مشاركة رابط الدعوة</button><button class="wallet-dark" onclick="copyInvite()">نسخ رابط الدعوة</button></div></div>
+<div class="panel" id="vipMembership" style="margin:14px 0;background:#fffaf0;border:1px solid #ead6a6">
+<h3>👑 عضوية VIP</h3>
+<p class="muted">اشترك في VIP بمالك الخاص فقط. مكافأة التسجيل 500 دج ورصيد المهام لا يمكن استعمالهما للدفع.</p>
+<div class="fields">
+<select id="vipDuration" class="wide"><option value="شهر واحد">VIP — شهر واحد</option><option value="3 أشهر">VIP — 3 أشهر</option><option value="سنة واحدة">VIP — سنة واحدة</option></select>
+<input id="vipContact" class="wide" placeholder="رقم هاتفك للتواصل بشأن الاشتراك">
+<button class="orange wide" onclick="requestVipMembership()">طلب اشتراك VIP</button>
+</div>
+<div id="vipRequestStatus" class="smallnote">الطلب تجريبي ومحفوظ على هذا الجهاز فقط. لا تدفع أي مبلغ قبل استلام السعر وتعليمات الدفع الرسمية من إدارة Souq DZ.</div>
+</div>
 <div class="panel" style="margin:14px 0;background:#f8fbf8">
 <h3>🪙 اربح من مهام بسيطة</h3>
 <p class="muted">أنجز مهاماً حقيقية وأرسلها للمراجعة. لا تُضاف أي مكافأة إلا بعد التحقق وتوفر تمويلها.</p>
@@ -252,6 +262,7 @@ function submitEarnTask(id,label){const key="souqdz_task_submissions";let items=
 function renderEarnTasks(){const box=document.getElementById("earnTaskHistory");if(!box)return;let items=[];try{items=JSON.parse(localStorage.getItem("souqdz_task_submissions")||"[]")}catch(e){}const mine=items.filter(x=>x.user===rewardUser);box.innerHTML=mine.map(x=>'<div class="admin-item"><b>'+esc(x.label)+'</b><div class="muted">'+esc(x.status)+' · '+new Date(x.date).toLocaleString("ar-DZ")+'</div></div>').join("")||'<div class="muted">لم ترسل أي مهمة بعد.</div>';}
 renderEarnTasks();renderPaidReviews();
 function requestPayout(){const method=document.getElementById("payoutMethod").value.trim(),details=document.getElementById("payoutDetails").value.trim(),amount=Number(document.getElementById("payoutAmount").value);if(!method||!details||!Number.isInteger(amount)||amount<900){alert("الحد الأدنى لطلب السحب هو 900 دج. أدخل وسيلة الاستلام ومعلومات التواصل.");return}if(amount>rewardPoints){alert("الرصيد التجريبي غير كافٍ. تذكير: لا يمثل الرصيد الحالي دنانير قابلة للتحويل.");return}payoutRequests.push({user:rewardUser,method,details,amount,status:"بانتظار المراجعة التجريبية",date:Date.now()});saveRewards();["payoutMethod","payoutDetails","payoutAmount"].forEach(id=>document.getElementById(id).value="");renderRewards();alert("تم تسجيل طلب تجريبي على هذا الجهاز فقط. لم يتم تحويل أي أموال.");}
+function requestVipMembership(){const duration=document.getElementById("vipDuration").value,contact=document.getElementById("vipContact").value.trim();if(contact.length<6){alert("أدخل رقم هاتف صحيحاً للتواصل.");return}const requests=load("souqdz_vip_requests",[]);requests.unshift({id:Date.now(),user:rewardUser,duration,contact,status:"بانتظار مراجعة الإدارة وتحديد السعر",date:Date.now(),paymentSource:"دفع مستقل من مال المستخدم"});localStorage.setItem("souqdz_vip_requests",JSON.stringify(requests));document.getElementById("vipRequestStatus").textContent="تم تسجيل طلب VIP تجريبياً. ستراجعه الإدارة وتحدد السعر وطريقة الدفع؛ لم يتم تفعيل العضوية أو خصم أي مبلغ. مكافأة 500 دج ورصيد المهام غير مستخدمين.";document.getElementById("vipContact").value="";alert("تم تسجيل طلب VIP للمراجعة فقط. لم يتم الدفع أو تفعيل العضوية.");}
 function renderRewards(){const p=document.getElementById("userPoints");if(!p)return;document.getElementById("myCode").textContent=rewardUser;p.textContent=rewardPoints.toLocaleString("ar-DZ")+" نقطة";const mine=referrals.filter(x=>x.owner===rewardUser),pay=payoutRequests.filter(x=>x.user===rewardUser);document.getElementById("myRewardHistory").innerHTML='<div class="admin-item"><b>دعواتك المسجلة: '+mine.length+'</b><div class="muted">'+mine.map(x=>esc(x.code)+" — "+esc(x.status)).join("<br>")+'</div></div>'+pay.map(x=>'<div class="admin-item">طلب سحب '+x.amount+' نقطة — '+esc(x.status)+'</div>').join("");}
 
 renderRewards();
