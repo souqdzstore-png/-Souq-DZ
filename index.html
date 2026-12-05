@@ -44,7 +44,7 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 .earn-hub-link small{color:#777;line-height:1.5}
 @media(max-width:560px){.earn-hub-grid{grid-template-columns:1fr}}
 
-.add-fab{position:fixed;bottom:22px;left:20px;z-index:20;width:58px;height:58px;border:0;border-radius:50%;background:#f85606;color:#fff;font-size:36px;line-height:1;box-shadow:0 4px 14px #0003;display:flex;align-items:center;justify-content:center}.add-fab:active{transform:scale(.95)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-around;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e9e9e9;box-shadow:0 -3px 14px #0000000d}.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#555;font:inherit;font-size:12px;padding:4px 2px}.bottom-nav button span{font-size:21px;line-height:1.2}.bottom-nav .bottom-sell{background:#f85606;color:#fff;border-radius:12px;font-weight:bold;padding:7px 4px}.bottom-nav .bottom-sell span{font-size:24px}body{padding-bottom:78px}
 
 .sell-modal{display:none;position:fixed;inset:0;z-index:50;background:#0009;padding:18px;align-items:center;justify-content:center;overflow:auto}
 .sell-modal.open{display:flex}
@@ -59,9 +59,9 @@ body.modal-open{overflow:hidden}
 </style>
 </head>
 <body>
-<button class="add-fab" type="button" aria-label="إضافة منتج" title="إضافة منتج" onclick="openSellModal()">+</button>
+
 <header><div class="head"><div class="logo">Souq <span>DZ</span></div><div class="search"><input id="search" placeholder="ابحث عن منتج..."><button onclick="renderAll()">بحث</button></div><button class="cart" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button></div>
-<nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button><a href="#sell" onclick="openSellModal();return false">＋ أضف منتج</a><a href="#adrequest">📢 اطلب إعلاناً</a><a href="#earnHub">💰 خدمات الربح</a></nav></header>
+<nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button><a href="#adrequest">📢 اطلب إعلاناً</a><a href="#earnHub">💰 خدمات الربح</a></nav></header>
 <main>
 <section class="ad-ticker" aria-label="الإعلانات المتحركة"><div class="ad-ticker-label">📢 إعلانات</div><div class="ad-ticker-window" id="adTickerWindow"><div class="ad-ticker-empty">مساحتك الإعلانية هنا — <a href="#adrequest" style="color:#e94f08;font-weight:bold">اطلب إعلانك الآن</a></div></div></section>
 
@@ -132,6 +132,11 @@ body.modal-open{overflow:hidden}
 </div>
 </section>
 </main><footer>Souq DZ © 2026 · سوق الجزائر الإلكتروني</footer>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+<button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>الرئيسية</button>
+<button type="button" class="bottom-sell" onclick="openSellModal()"><span>＋</span>أضف منتجك للبيع</button>
+<button type="button" onclick="showCart()"><span>🛒</span>السلة</button>
+</nav>
 <script>
 const defaults=[
 {name:"هاتف ذكي",price:45000,cat:"هواتف",city:"الجزائر",img:"https://placehold.co/500x350?text=Smart+Phone"},
