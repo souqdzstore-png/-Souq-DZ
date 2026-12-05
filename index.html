@@ -83,7 +83,7 @@ body.modal-open{overflow:hidden}
 
 <section class="sell-modal" id="earnModal" aria-hidden="true"><div class="sell-modal-card"><div class="sell-modal-head"><div><h2>💰 خدمات الربح</h2><div class="muted">اختر طريقة الربح المناسبة لك.</div></div><button type="button" class="sell-close" onclick="closeEarnModal()" aria-label="إغلاق">×</button></div><section class="panel" id="userEarn" style="margin-top:0">
 <h2>🎁 اربح مع Souq DZ</h2>
-<p class="muted">شارك المتجر، سوّق المنتجات، واعرض منتجاتك للبيع. تابع نقاطك وطلبات السحب من حسابك.</p>
+<p class="muted">مكافأة ترحيب بقيمة 500 دج بعد إتمام نشاط حقيقي والتحقق منه. اجمع رصيداً مؤهلاً، والحد الأدنى لطلب السحب 900 دج عبر CCP أو BaridiMob عند تفعيل الدفع.</p>
 <div class="walletbox"><div>رصيد المكافآت التجريبي</div><b id="userPoints">0 نقطة</b><div class="smallnote" style="color:#e4f4e9">معرّفك: <span id="myCode"></span></div><div class="wallet-actions"><button class="wallet-light" onclick="shareInvite()">مشاركة رابط الدعوة</button><button class="wallet-dark" onclick="copyInvite()">نسخ رابط الدعوة</button></div></div>
 <div class="fields">
 <input id="referrerCode" placeholder="رمز دعوة صديقك (إن وجد)">
@@ -92,11 +92,11 @@ body.modal-open{overflow:hidden}
 <button class="green wide" onclick="makeAffiliateLink()">إنشاء رابط تسويق للمشاركة</button>
 <input id="payoutMethod" placeholder="وسيلة الاستلام المتاحة (تحددها الإدارة)">
 <input id="payoutDetails" placeholder="معلومات التواصل لاستلام الأرباح">
-<input id="payoutAmount" type="number" min="1" placeholder="عدد النقاط المطلوب تحويلها">
+<input id="payoutAmount" type="number" min="900" step="1" placeholder="مبلغ السحب بالدينار (الحد الأدنى 900 دج)">
 <button class="orange" onclick="requestPayout()">طلب مراجعة سحب المكافآت</button>
 </div>
 <div id="myRewardHistory" class="admin-list"></div>
-<div class="reward-note">مهم: النقاط والدعوات وطلبات السحب في هذه النسخة تجريبية ومحفوظة على هذا الجهاز فقط. لا توجد تحويلات مالية تلقائية. تُضاف المكافآت بعد التحقق من دعوة حقيقية أو عملية بيع مؤكدة، ويجب إعلان شروط المكافآت ومصدر تمويلها قبل إطلاقها.</div>
+<div class="reward-note">شروط المكافآت والسحب: مكافأة ترحيب 500 دج للمشترك الجديد بعد نشاط حقيقي والتحقق من الحساب، وليست قابلة للسحب فور التسجيل. الحد الأدنى لطلب السحب 900 دج، عبر CCP أو BaridiMob بعد تفعيل وسيلة الدفع ومراجعة الطلب. تنبيه: هذه النسخة تجريبية؛ الرصيد والطلبات محفوظة على هذا الجهاز فقط، ولا توجد حالياً تحويلات مالية حقيقية أو حسابات موحدة. لن تُصرف مكافآت نقدية قبل توفير مصدر تمويل وربط نظام دفع آمن.</div>
 </section>
 <section class="panel" id="earn" style="margin-top:14px">
 <h2>💰 خدمات الربح في Souq DZ</h2>
@@ -218,7 +218,7 @@ function copyInvite(){const url=inviteUrl();if(navigator.clipboard&&navigator.cl
 function shareInvite(){const url=inviteUrl();if(navigator.share){navigator.share({title:"انضم إلى Souq DZ",text:"اكتشف سوق الجزائر Souq DZ عبر رابط دعوتي:",url}).catch(()=>{})}else copyInvite()}
 function submitReferral(){const code=document.getElementById("referrerCode").value.trim().toUpperCase();if(!code){alert("أدخل رمز دعوة صديقك.");return}if(code===rewardUser){alert("لا يمكنك استخدام رمز دعوتك لنفسك.");return}referrals.push({code,owner:rewardUser,status:"بانتظار التحقق",date:Date.now()});saveRewards();document.getElementById("referrerCode").value="";renderRewards();alert("سُجل طلب الدعوة للمراجعة. لا تُمنح نقاط قبل التحقق من مستخدم جديد حقيقي.")}
 function makeAffiliateLink(){const url=document.getElementById("userAffiliateUrl").value.trim();if(!validUrl(url)){alert("أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://");return}const out=url+(url.includes("?")?"&":"?")+"souqref="+encodeURIComponent(rewardUser);prompt("انسخ رابط التسويق. تتبع المبيعات يحتاج ربطاً بالخادم:",out)}
-function requestPayout(){const method=document.getElementById("payoutMethod").value.trim(),details=document.getElementById("payoutDetails").value.trim(),amount=Number(document.getElementById("payoutAmount").value);if(!method||!details||!Number.isInteger(amount)||amount<1){alert("أدخل وسيلة الاستلام ومعلومات التواصل وعدد النقاط.");return}if(amount>rewardPoints){alert("رصيدك غير كافٍ. لا يمكن طلب أكثر من رصيدك الحالي.");return}payoutRequests.push({user:rewardUser,method,details,amount,status:"بانتظار المراجعة",date:Date.now()});saveRewards();["payoutMethod","payoutDetails","payoutAmount"].forEach(id=>document.getElementById(id).value="");renderRewards();alert("تم إرسال طلب المراجعة محلياً، وليس تحويل الأموال.");}
+function requestPayout(){const method=document.getElementById("payoutMethod").value.trim(),details=document.getElementById("payoutDetails").value.trim(),amount=Number(document.getElementById("payoutAmount").value);if(!method||!details||!Number.isInteger(amount)||amount<900){alert("الحد الأدنى لطلب السحب هو 900 دج. أدخل وسيلة الاستلام ومعلومات التواصل.");return}if(amount>rewardPoints){alert("الرصيد التجريبي غير كافٍ. تذكير: لا يمثل الرصيد الحالي دنانير قابلة للتحويل.");return}payoutRequests.push({user:rewardUser,method,details,amount,status:"بانتظار المراجعة التجريبية",date:Date.now()});saveRewards();["payoutMethod","payoutDetails","payoutAmount"].forEach(id=>document.getElementById(id).value="");renderRewards();alert("تم تسجيل طلب تجريبي على هذا الجهاز فقط. لم يتم تحويل أي أموال.");}
 function renderRewards(){const p=document.getElementById("userPoints");if(!p)return;document.getElementById("myCode").textContent=rewardUser;p.textContent=rewardPoints.toLocaleString("ar-DZ")+" نقطة";const mine=referrals.filter(x=>x.owner===rewardUser),pay=payoutRequests.filter(x=>x.user===rewardUser);document.getElementById("myRewardHistory").innerHTML='<div class="admin-item"><b>دعواتك المسجلة: '+mine.length+'</b><div class="muted">'+mine.map(x=>esc(x.code)+" — "+esc(x.status)).join("<br>")+'</div></div>'+pay.map(x=>'<div class="admin-item">طلب سحب '+x.amount+' نقطة — '+esc(x.status)+'</div>').join("");}
 
 renderRewards();
