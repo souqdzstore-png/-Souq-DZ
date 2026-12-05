@@ -1,150 +1,54 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Souq DZ - سوق الجزائر</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f85606"><title>Souq DZ | سوق الجزائر</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
-header{background:#fff;padding:15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #ddd}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:25px;font-weight:bold;color:#e64b20}
-.logo span{color:#222}
-.search{display:flex;margin-top:14px}
-.search input{flex:1;padding:13px;border:1px solid #ddd;border-radius:8px}
-.search button{background:#e64b20;color:white;border:0;padding:12px 18px;border-radius:8px}
-nav{display:flex;overflow:auto;gap:10px;padding:12px;background:white}
-nav button{white-space:nowrap;border:0;background:#f2f2f2;padding:10px 15px;border-radius:20px}
-.hero{margin:14px;background:linear-gradient(120deg,#e64b20,#ff9a42);color:white;padding:28px 18px;border-radius:12px}
-.hero h2{font-size:25px;margin:0 0 10px}
-.container{padding:12px}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border-radius:10px;overflow:hidden;padding-bottom:12px}
-.product img{width:100%;height:150px;object-fit:cover;background:#eee}
-.product h3{font-size:14px;padding:0 10px;height:35px}
-.price{color:#e64b20;font-weight:bold;padding:0 10px}
-.product button{margin:8px 10px 0;width:calc(100% - 20px);padding:10px;border:0;border-radius:7px;background:#e64b20;color:white}
-.add{background:white;padding:15px;border-radius:10px;margin-top:20px}
-.add input,.add select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:7px}
-.add button{width:100%;padding:12px;background:#16834a;color:white;border:0;border-radius:7px}
-footer{text-align:center;padding:25px;color:#777}
-.cart{background:#222;color:white;border:0;border-radius:20px;padding:10px}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#222;font-family:Tahoma,Arial,sans-serif}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 8px #ddd}.head{max-width:1150px;margin:auto;padding:12px 15px;display:flex;align-items:center;gap:14px}.logo{font-size:26px;font-weight:bold;color:#f85606;white-space:nowrap}.logo span{color:#222}.search{display:flex;flex:1}.search input{flex:1;min-width:0;padding:12px;border:1px solid #ddd;border-radius:0 8px 8px 0;font:inherit}.search button,.orange{border:0;background:#f85606;color:#fff;padding:12px 18px;border-radius:8px 0 0 8px}.cart{border:0;background:#222;color:#fff;padding:11px;border-radius:8px;white-space:nowrap}
+nav{display:flex;gap:8px;overflow:auto;background:#fff;padding:10px max(15px,calc((100% - 1150px)/2));border-top:1px solid #eee}nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 14px;background:#f2f2f2}nav button.active{background:#fff0e8;color:#e94f08;font-weight:bold}
+main{max-width:1150px;margin:auto;padding:15px}.hero{background:linear-gradient(115deg,#f85606,#ff9c4b);color:#fff;border-radius:13px;padding:26px 20px;display:flex;align-items:center;justify-content:space-between}.hero h1{font-size:clamp(22px,4vw,34px);margin:0 0 9px}.hero p{margin:0 0 16px}.hero button{background:#fff;color:#e94f08;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}.hero .emoji{font-size:65px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.heading h2{font-size:20px;margin:0}.muted{color:#777;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden;min-width:0}.card img{width:100%;height:155px;object-fit:cover;background:#eee}.card-body{padding:10px}.card h3{font-size:14px;line-height:1.5;min-height:40px;margin:0 0 7px}.price{font-weight:bold;color:#f85606;font-size:17px}.tag{display:inline-block;background:#fff0e8;color:#e94f08;font-size:11px;padding:4px 7px;border-radius:5px;margin-bottom:7px}.card .action{width:100%;margin-top:9px;padding:9px;border:0;border-radius:7px;background:#fff0e8;color:#e94f08;font-weight:bold}
+.panel{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px;margin-top:22px}.panel h2{margin:0 0 8px;font-size:19px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.fields input,.fields select,.fields textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit}.fields textarea{min-height:75px;resize:vertical}.wide{grid-column:1/-1}.green{background:#16834a;color:white;border:0;padding:12px;border-radius:8px;font-weight:bold}
+.adbox{border:2px dashed #f5b18d;background:#fffaf7;border-radius:12px;padding:17px;margin-top:20px}.adbox h2{margin:0 0 7px}.adlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.aditem{background:white;border:1px solid #f1d3c4;border-radius:9px;padding:12px}.aditem strong{color:#e94f08}.aditem a{display:inline-block;margin-top:8px;color:#e94f08}
+footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{background:#fff;padding:20px;border-radius:9px;text-align:center;color:#777;grid-column:1/-1}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:135px}}@media(max-width:560px){.head{flex-wrap:wrap;gap:9px}.search{order:3;flex-basis:100%}.logo{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card img{height:125px}.hero{padding:20px 15px}.hero .emoji{font-size:42px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.adlist{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="top">
-<div class="logo">Souq <span>DZ</span></div>
-<button class="cart" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button>
-</div>
-<div class="search">
-<input id="search" placeholder="ابحث عن منتج...">
-<button onclick="searchProducts()">بحث</button>
-</div>
-</header>
-
-<nav>
-<button onclick="filter('الكل')">الكل</button>
-<button onclick="filter('هواتف')">📱 هواتف</button>
-<button onclick="filter('إلكترونيات')">💻 إلكترونيات</button>
-<button onclick="filter('ملابس')">👕 ملابس</button>
-<button onclick="filter('منزل')">🏠 المنزل</button>
-<button onclick="filter('سيارات')">🚗 السيارات</button>
-</nav>
-
-<div class="hero">
-<h2>مرحبا بك في Souq DZ 🇩🇿</h2>
-<p>تسوق كل ما تحتاجه بأسعار مناسبة في الجزائر</p>
-<strong>اكتشف منتجات جديدة كل يوم</strong>
-</div>
-
-<main class="container">
-<div class="section-title">
-<h3>🔥 أحدث المنتجات</h3>
-</div>
-<div class="products" id="products"></div>
-
-<div class="add">
-<h3>➕ أضف منتجك للبيع</h3>
-<input id="pname" placeholder="اسم المنتج">
-<input id="pprice" type="number" placeholder="السعر بالدينار">
-<select id="pcat">
-<option>هواتف</option>
-<option>إلكترونيات</option>
-<option>ملابس</option>
-<option>منزل</option>
-<option>سيارات</option>
-</select>
-<input id="pimage" placeholder="رابط صورة المنتج">
-<button onclick="addProduct()">نشر المنتج</button>
-</div>
-</main>
-
-<footer>
-Souq DZ © 2026<br>
-سوق الجزائر الإلكتروني
-</footer>
-
+<header><div class="head"><div class="logo">Souq <span>DZ</span></div><div class="search"><input id="search" placeholder="ابحث عن منتج أو تطبيق أو لعبة..."><button onclick="renderAll()">بحث</button></div><button class="cart" onclick="showCart()">🛒 السلة (<span id="count">0</span>)</button></div>
+<nav id="nav"><button class="active" onclick="choose('الكل',this)">الكل</button><button onclick="choose('هواتف',this)">📱 هواتف</button><button onclick="choose('إلكترونيات',this)">💻 إلكترونيات</button><button onclick="choose('ملابس',this)">👕 ملابس</button><button onclick="choose('منزل',this)">🏠 المنزل</button><button onclick="choose('سيارات',this)">🚗 السيارات</button><button onclick="choose('ألعاب',this)">🎮 ألعاب</button><button onclick="choose('تطبيقات',this)">📲 تطبيقات</button></nav></header>
+<main>
+<section class="hero"><div><h1>مرحبا بك في Souq DZ 🇩🇿</h1><p>سوق الجزائر للبيع والشراء والإعلانات والتطبيقات والألعاب.</p><button onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">أضف منتجك الآن</button></div><div class="emoji">🛍️</div></section>
+<section class="adbox"><h2>📢 الإعلانات المميزة</h2><div class="muted">مساحة إعلانية للأفراد والمحلات والشركات ومستخدمي Souq DZ.</div><div id="ads" class="adlist"></div></section>
+<div class="heading"><h2>🔥 أحدث المنتجات</h2><span class="muted">الأسعار بالدينار الجزائري</span></div><section id="products" class="grid"></section>
+<section class="panel" id="sell"><h2>➕ أضف منتجك للبيع</h2><div class="muted">أدخل معلومات المنتج. سيُحفظ في هذا المتصفح في النسخة التجريبية.</div><div class="fields"><input id="pname" placeholder="اسم المنتج"><input id="pprice" type="number" min="1" placeholder="السعر بالدينار"><select id="pcat"><option>هواتف</option><option>إلكترونيات</option><option>ملابس</option><option>منزل</option><option>سيارات</option><option>ألعاب</option><option>تطبيقات</option></select><input id="pcity" placeholder="الولاية / المدينة"><input id="pimage" class="wide" placeholder="رابط صورة المنتج (اختياري)"><button class="green wide" onclick="addProduct()">نشر المنتج</button></div></section>
+<section class="panel"><h2>🎮 الألعاب والتطبيقات</h2><div class="muted">اعرض لعبتك أو تطبيقك أو شارك رابط التحميل الرسمي.</div><div class="fields"><input id="aname" placeholder="اسم اللعبة أو التطبيق"><select id="atype"><option>ألعاب</option><option>تطبيقات</option></select><input id="alink" class="wide" placeholder="رابط التحميل أو الموقع الرسمي https://..."><input id="aimage" class="wide" placeholder="رابط صورة أو شعار (اختياري)"><button class="green wide" onclick="addApp()">إضافة إلى الدليل</button></div></section>
+<section class="panel"><h2>📣 أعلن معنا — إعلان مدفوع</h2><div class="muted">للأفراد وأصحاب المحلات والشركات والمستخدمين. أرسل طلب إعلان ليتم مراجعته والتواصل معك لتأكيد السعر وطريقة الدفع.</div><div class="fields"><input id="adowner" placeholder="اسم الشخص أو الشركة"><input id="adcontact" placeholder="رقم الهاتف أو واتساب"><input id="adtitle" placeholder="عنوان الإعلان"><select id="adtype"><option>إعلان فردي</option><option>إعلان شركة</option><option>إعلان متجر أو محل</option><option>إعلان مستخدم</option></select><input id="adurl" class="wide" placeholder="رابط الإعلان أو الصفحة (اختياري)"><textarea id="addesc" class="wide" placeholder="اكتب تفاصيل الإعلان"></textarea><button class="orange wide" onclick="sendAd()">إرسال طلب الإعلان</button></div><p class="muted">تنبيه: إرسال الطلب لا يعني نشر الإعلان أو خصم مبلغ. الدفع الإلكتروني وتأكيد الطلب يحتاجان إلى إعداد بوابة دفع وإدارة إعلانات آمنة.</p><div id="adrequests" class="muted"></div></section>
+</main><footer>Souq DZ © 2026 · سوق الجزائر الإلكتروني</footer>
 <script>
-let items=[
-{name:"هاتف ذكي",price:45000,cat:"هواتف",img:"https://placehold.co/400x300?text=Phone"},
-{name:"سماعات لاسلكية",price:3500,cat:"إلكترونيات",img:"https://placehold.co/400x300?text=Headphones"},
-{name:"ساعة يد",price:2800,cat:"إلكترونيات",img:"https://placehold.co/400x300?text=Watch"},
-{name:"حذاء رياضي",price:5200,cat:"ملابس",img:"https://placehold.co/400x300?text=Shoes"},
-{name:"مصباح منزلي",price:1800,cat:"منزل",img:"https://placehold.co/400x300?text=Lamp"},
-{name:"إكسسوارات سيارة",price:2200,cat:"سيارات",img:"https://placehold.co/400x300?text=Car"}
+const defaults=[
+{name:"هاتف ذكي",price:45000,cat:"هواتف",city:"الجزائر",img:"https://placehold.co/500x350?text=Smart+Phone"},
+{name:"سماعات لاسلكية",price:3500,cat:"إلكترونيات",city:"وهران",img:"https://placehold.co/500x350?text=Headphones"},
+{name:"ساعة يد",price:2800,cat:"إلكترونيات",city:"الأغواط",img:"https://placehold.co/500x350?text=Watch"},
+{name:"حذاء رياضي",price:5200,cat:"ملابس",city:"الجلفة",img:"https://placehold.co/500x350?text=Shoes"},
+{name:"مصباح منزلي",price:1800,cat:"منزل",city:"البليدة",img:"https://placehold.co/500x350?text=Lamp"},
+{name:"إكسسوارات سيارة",price:2200,cat:"سيارات",city:"الجزائر",img:"https://placehold.co/500x350?text=Car"}
 ];
-let cart=[];
-let current="الكل";
-
-function render(){
-let list=items.filter(p=>
-(current==="الكل"||p.cat===current)&&
-p.name.includes(document.getElementById("search").value.trim())
-);
-document.getElementById("products").innerHTML=list.map((p,i)=>`
-<div class="product">
-<img src="${safe(p.img)}" onerror="this.src='https://placehold.co/400x300?text=Souq+DZ'">
-<h3>${safe(p.name)}</h3>
-<div class="price">${Number(p.price).toLocaleString("ar-DZ")} دج</div>
-<button onclick="addCart('${safe(p.name)}',${Number(p.price)})">أضف إلى السلة</button>
-</div>`).join("")||"<p>لا توجد منتجات</p>";
-}
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function filter(c){current=c;render()}
-function searchProducts(){render()}
-function addCart(name,price){
-cart.push({name,price});
-document.getElementById("count").textContent=cart.length;
-alert("تمت إضافة المنتج إلى السلة");
-}
-function showCart(){
-if(!cart.length){alert("السلة فارغة");return}
-alert("السلة:\n"+cart.map(x=>x.name+" - "+x.price+" دج").join("\n")+
-"\nالمجموع: "+cart.reduce((s,x)=>s+x.price,0)+" دج");
-}
-function addProduct(){
-let name=document.getElementById("pname").value.trim();
-let price=Number(document.getElementById("pprice").value);
-let cat=document.getElementById("pcat").value;
-let img=document.getElementById("pimage").value.trim();
-if(!name||!price||price<1){alert("أدخل اسم المنتج والسعر الصحيح");return}
-items.unshift({name,price,cat,img:img||"https://placehold.co/400x300?text=Product"});
-document.getElementById("pname").value="";
-document.getElementById("pprice").value="";
-document.getElementById("pimage").value="";
-current="الكل";
-render();
-alert("تمت إضافة المنتج في هذه الصفحة");
-}
-document.getElementById("search").addEventListener("input",render);
-render();
-</script>
-</body>
-</html>
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch(e){return fallback}}
+let products=load("souqdz_products",defaults), ads=load("souqdz_ads",[]), apps=load("souqdz_apps",[]), cart=load("souqdz_cart",[]), category="الكل";
+function save(){localStorage.setItem("souqdz_products",JSON.stringify(products));localStorage.setItem("souqdz_ads",JSON.stringify(ads));localStorage.setItem("souqdz_apps",JSON.stringify(apps));localStorage.setItem("souqdz_cart",JSON.stringify(cart))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function validUrl(s){try{const u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
+function choose(c,b){category=c;document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderAll()}
+function renderAll(){const q=document.getElementById("search").value.trim().toLowerCase();const list=products.filter(p=>(category==="الكل"||p.cat===category)&&(!q||p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||String(p.city||"").toLowerCase().includes(q)));document.getElementById("products").innerHTML=list.map((p,i)=>'<article class="card"><img src="'+esc(p.img||"https://placehold.co/500x350?text=Souq+DZ")+'" onerror="this.src=\'https://placehold.co/500x350?text=Souq+DZ\'"><div class="card-body"><span class="tag">'+esc(p.cat)+'</span><h3>'+esc(p.name)+'</h3><div class="price">'+Number(p.price).toLocaleString("ar-DZ")+' دج</div><div class="muted">'+esc(p.city||"الجزائر")+'</div><button class="action" onclick="addCart('+Number(p.id||i)+')">أضف إلى السلة</button></div></article>').join("")||'<div class="empty">لا توجد منتجات مطابقة.</div>';document.getElementById("count").textContent=cart.length;renderAds();renderApps()}
+function addProduct(){const name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),cat=document.getElementById("pcat").value,city=document.getElementById("pcity").value.trim(),img=document.getElementById("pimage").value.trim();if(!name||!Number.isFinite(price)||price<1){alert("أدخل اسم المنتج والسعر الصحيح.");return}if(img&&!validUrl(img)){alert("رابط الصورة غير صحيح.");return}products.unshift({id:Date.now(),name,price,cat,city,img});save();["pname","pprice","pcity","pimage"].forEach(id=>document.getElementById(id).value="");category="الكل";renderAll();alert("تمت إضافة المنتج على هذا الجهاز.")}
+function addCart(id){const p=products.find((x,i)=>Number(x.id||i)===id);if(!p)return;cart.push({name:p.name,price:Number(p.price)});save();renderAll();alert("أضيف المنتج إلى السلة.")}
+function showCart(){if(!cart.length){alert("السلة فارغة.");return}alert("سلتك:\n"+cart.map(x=>x.name+" — "+x.price+" دج").join("\n")+"\nالمجموع: "+cart.reduce((s,x)=>s+x.price,0)+" دج")}
+function addApp(){const name=document.getElementById("aname").value.trim(),type=document.getElementById("atype").value,url=document.getElementById("alink").value.trim(),img=document.getElementById("aimage").value.trim();if(!name||!validUrl(url)){alert("أدخل الاسم ورابطاً صحيحاً يبدأ بـ https:// أو http://");return}if(img&&!validUrl(img)){alert("رابط الصورة غير صحيح.");return}apps.unshift({name,type,url,img});save();["aname","alink","aimage"].forEach(id=>document.getElementById(id).value="");renderAll();alert("تمت إضافة العنصر إلى الدليل على هذا الجهاز.")}
+function renderApps(){const list=apps.filter(a=>category==="الكل"||a.type===category);let old=document.getElementById("appList");if(old)old.remove();if(!list.length)return;const sec=document.createElement("section");sec.id="appList";sec.innerHTML='<div class="heading"><h2>🎮 ألعاب وتطبيقات مضافة</h2></div><div class="grid">'+list.map(a=>'<article class="card">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'')+'<div class="card-body"><span class="tag">'+esc(a.type)+'</span><h3>'+esc(a.name)+'</h3><a href="'+esc(a.url)+'" target="_blank" rel="noopener">فتح الرابط الرسمي</a></div></article>').join("")+'</div>';document.querySelector("main").insertBefore(sec,document.querySelectorAll(".panel")[1])}
+function sendAd(){const owner=document.getElementById("adowner").value.trim(),contact=document.getElementById("adcontact").value.trim(),title=document.getElementById("adtitle").value.trim(),type=document.getElementById("adtype").value,url=document.getElementById("adurl").value.trim(),desc=document.getElementById("addesc").value.trim();if(!owner||!contact||!title||!desc){alert("أكمل الاسم ووسيلة التواصل والعنوان والتفاصيل.");return}if(url&&!validUrl(url)){alert("الرابط غير صحيح.");return}ads.push({owner,contact,title,type,url,desc,status:"بانتظار المراجعة"});save();["adowner","adcontact","adtitle","adurl","addesc"].forEach(id=>document.getElementById(id).value="");renderAds();document.getElementById("adrequests").textContent="تم حفظ طلبك محلياً بانتظار المراجعة. لم يتم الدفع أو نشر الإعلان.";alert("تم تسجيل طلب الإعلان على هذا الجهاز فقط.")}
+function renderAds(){const shown=ads.filter(a=>a.status==="مقبول");document.getElementById("ads").innerHTML=shown.length?shown.map(a=>'<div class="aditem"><span class="tag">إعلان ممول</span><br><strong>'+esc(a.title)+'</strong><p>'+esc(a.desc)+'</p>'+(a.url?'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">زيارة الإعلان</a>':"")+'</div>').join(""):'<div class="aditem"><strong>مساحتك الإعلانية هنا</strong><p class="muted">أرسل طلبك من قسم أعلن معنا. الإعلانات لا تظهر إلا بعد مراجعة الإدارة والموافقة عليها.</p></div>'}
+document.getElementById("search").addEventListener("input",renderAll);renderAll();
+</script></body></html>
