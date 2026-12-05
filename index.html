@@ -14,6 +14,8 @@ main{max-width:1150px;margin:auto;padding:15px}.hero{background:linear-gradient(
 .sponsored{border:2px solid #f5a477;position:relative}.sponsored img{width:100%;height:155px;object-fit:cover;background:#fff0e8}.sponsored .tag{background:#fff0e8;color:#d94a00}.sponsored a{display:inline-block;margin-top:8px;color:#e94f08;font-weight:bold}
 footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{background:#fff;padding:20px;border-radius:9px;text-align:center;color:#777;grid-column:1/-1}
 @media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card img{height:135px}}@media(max-width:560px){.head{flex-wrap:wrap;gap:9px}.search{order:3;flex-basis:100%}.logo{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card img{height:125px}.hero{padding:20px 15px}.hero .emoji{font-size:42px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.adlist{grid-template-columns:1fr}}
+
+.admin-toggle{display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #ddd;border-radius:8px;background:#222;color:#fff;font-weight:bold}.admin{display:none}.admin.open{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.stat{background:#fff7f2;border:1px solid #ffe0cf;padding:12px;border-radius:9px}.stat b{display:block;color:#e94f08;font-size:20px}.admin-list{display:grid;gap:9px;margin-top:12px}.admin-item{border:1px solid #eee;border-radius:8px;padding:12px;background:#fff}.admin-item button{border:0;border-radius:6px;padding:8px 10px;margin:6px 4px 0 0}.approve{background:#e5f6eb;color:#13733e}.reject{background:#ffeded;color:#b42318}.smallnote{font-size:12px;color:#777;line-height:1.7}@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -26,6 +28,47 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px}.empty{backgroun
 <section class="panel" id="sell"><h2>➕ أضف منتجك للبيع</h2><div class="muted">أدخل معلومات المنتج. سيُحفظ في هذا المتصفح في النسخة التجريبية.</div><div class="fields"><input id="pname" placeholder="اسم المنتج"><input id="pprice" type="number" min="1" placeholder="السعر بالدينار"><select id="pcat"><option>هواتف</option><option>إلكترونيات</option><option>ملابس</option><option>منزل</option><option>سيارات</option><option>ألعاب</option><option>تطبيقات</option></select><input id="pcity" placeholder="الولاية / المدينة"><input id="pimage" class="wide" placeholder="رابط صورة المنتج (اختياري)"><button class="green wide" onclick="addProduct()">نشر المنتج</button></div></section>
 <section class="panel"><h2>🎮 الألعاب والتطبيقات</h2><div class="muted">اعرض لعبتك أو تطبيقك أو شارك رابط التحميل الرسمي.</div><div class="fields"><input id="aname" placeholder="اسم اللعبة أو التطبيق"><select id="atype"><option>ألعاب</option><option>تطبيقات</option></select><input id="alink" class="wide" placeholder="رابط التحميل أو الموقع الرسمي https://..."><input id="aimage" class="wide" placeholder="رابط صورة أو شعار (اختياري)"><button class="green wide" onclick="addApp()">إضافة إلى الدليل</button></div></section>
 <section class="panel"><h2>📣 أعلن معنا — إعلان مدفوع</h2><div class="muted">للأفراد وأصحاب المحلات والشركات والمستخدمين. أرسل طلب إعلان ليتم مراجعته والتواصل معك لتأكيد السعر وطريقة الدفع.</div><div class="fields"><input id="adowner" placeholder="اسم الشخص أو الشركة"><input id="adcontact" placeholder="رقم الهاتف أو واتساب"><input id="adtitle" placeholder="عنوان الإعلان"><select id="adtype"><option>إعلان فردي</option><option>إعلان شركة</option><option>إعلان متجر أو محل</option><option>إعلان مستخدم</option></select><input id="adurl" class="wide" placeholder="رابط الإعلان أو الصفحة (اختياري)"><input id="adimage" class="wide" placeholder="رابط صورة الإعلان"><select id="adduration" class="wide"><option value="7">مدة الإعلان: 7 أيام</option><option value="15">مدة الإعلان: 15 يوماً</option><option value="30">مدة الإعلان: 30 يوماً</option></select><textarea id="addesc" class="wide" placeholder="اكتب تفاصيل الإعلان"></textarea><button class="orange wide" onclick="sendAd()">إرسال طلب الإعلان</button></div><p class="muted">تنبيه: إرسال الطلب لا يعني نشر الإعلان أو خصم مبلغ. الدفع الإلكتروني وتأكيد الطلب يحتاجان إلى إعداد بوابة دفع وإدارة إعلانات آمنة.</p><div id="adrequests" class="muted"></div></section>
+
+<section class="panel" id="earn">
+<h2>💰 خدمات الربح في Souq DZ</h2>
+<div class="muted">هذه طلبات أولية تجريبية؛ لا يتم تحصيل أي مبلغ تلقائياً.</div>
+<div class="fields">
+<input id="shopname" placeholder="اسم المتجر أو البائع">
+<select id="shopplan"><option value="متجر مميز شهري">متجر مميز شهري</option><option value="متجر احترافي شهري">متجر احترافي شهري</option></select>
+<input id="shopcontact" placeholder="رقم التواصل">
+<button class="green" onclick="sendShopRequest()">طلب متجر مميز</button>
+<input id="affname" placeholder="اسم الشريك / المسوّق">
+<input id="afflink" placeholder="رابط المنتج أو المتجر https://...">
+<input id="affcontact" placeholder="رقم التواصل">
+<button class="green" onclick="sendAffiliate()">طلب الانضمام للتسويق بالعمولة</button>
+<input id="saleproduct" placeholder="اسم المنتج المباع">
+<input id="saletotal" type="number" min="1" placeholder="قيمة البيع بالدينار">
+<input id="salepercent" type="number" min="0" max="100" value="3" placeholder="نسبة العمولة %">
+<button class="green" onclick="recordSale()">حساب وتسجيل عمولة البيع</button>
+</div>
+<p class="smallnote">الإعلانات المميزة، اشتراكات المتاجر، عمولات المبيعات، التسويق بالعمولة، وإحصائيات البائعين كلها تحتاج موافقة الإدارة واتفاقاً واضحاً على الأسعار قبل تحصيل المال.</p>
+</section>
+<section class="panel">
+<h2>📊 لوحة إدارة Souq DZ</h2>
+<button class="admin-toggle" onclick="toggleAdmin()">فتح / إغلاق لوحة الإدارة</button>
+<div id="adminPanel" class="admin">
+<p class="smallnote">نسخة أولية محلية: البيانات تظهر فقط في هذا المتصفح وليست لوحة آمنة أو مشتركة بعد. لا تضع فيها بيانات سرية أو مالية حقيقية قبل ربط Firebase وتسجيل دخول المدير.</p>
+<div class="stats">
+<div class="stat">طلبات الإعلانات<b id="statAds">0</b></div>
+<div class="stat">طلبات المتاجر<b id="statShops">0</b></div>
+<div class="stat">طلبات الشركاء<b id="statAff">0</b></div>
+<div class="stat">العمولات المسجلة<b id="statSales">0 دج</b></div>
+</div>
+<div class="heading"><h2>مراجعة الإعلانات</h2></div><div id="adminAds" class="admin-list"></div>
+<div class="heading"><h2>طلبات المتاجر المميزة</h2></div><div id="adminShops" class="admin-list"></div>
+<div class="heading"><h2>طلبات التسويق بالعمولة</h2></div><div id="adminAff" class="admin-list"></div>
+<div class="heading"><h2>سجل العمولات</h2></div><div id="adminSales" class="admin-list"></div>
+<div class="heading"><h2>إضافة دخل تم تحصيله يدوياً</h2></div>
+<div class="fields"><select id="incomeType"><option>إعلان مدفوع</option><option>متجر مميز</option><option>عمولة مبيعات</option><option>تسويق بالعمولة</option><option>خدمة إحصائيات</option><option>إعلان تطبيق أو شركة</option></select><input id="incomeAmount" type="number" min="1" placeholder="المبلغ المحصل بالدينار"><input id="incomeNote" class="wide" placeholder="ملاحظة / مرجع العملية"><button class="green wide" onclick="addIncome()">حفظ الدخل المحصل</button></div>
+<div class="stat" style="margin-top:12px">إجمالي الدخل المسجل<b id="totalIncome">0 دج</b></div>
+<div id="incomeList" class="admin-list"></div>
+</div>
+</section>
 </main><footer>Souq DZ © 2026 · سوق الجزائر الإلكتروني</footer>
 <script>
 const defaults=[
@@ -51,5 +94,23 @@ function showCart(){if(!cart.length){alert("السلة فارغة.");return}aler
 function addApp(){const name=document.getElementById("aname").value.trim(),type=document.getElementById("atype").value,url=document.getElementById("alink").value.trim(),img=document.getElementById("aimage").value.trim();if(!name||!validUrl(url)){alert("أدخل الاسم ورابطاً صحيحاً يبدأ بـ https:// أو http://");return}if(img&&!validUrl(img)){alert("رابط الصورة غير صحيح.");return}apps.unshift({name,type,url,img});save();["aname","alink","aimage"].forEach(id=>document.getElementById(id).value="");renderAll();alert("تمت إضافة العنصر إلى الدليل على هذا الجهاز.")}
 function renderApps(){const list=apps.filter(a=>category==="الكل"||a.type===category);let old=document.getElementById("appList");if(old)old.remove();if(!list.length)return;const sec=document.createElement("section");sec.id="appList";sec.innerHTML='<div class="heading"><h2>🎮 ألعاب وتطبيقات مضافة</h2></div><div class="grid">'+list.map(a=>'<article class="card">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'')+'<div class="card-body"><span class="tag">'+esc(a.type)+'</span><h3>'+esc(a.name)+'</h3><a href="'+esc(a.url)+'" target="_blank" rel="noopener">فتح الرابط الرسمي</a></div></article>').join("")+'</div>';document.querySelector("main").insertBefore(sec,document.querySelectorAll(".panel")[1])}
 function sendAd(){const owner=document.getElementById("adowner").value.trim(),contact=document.getElementById("adcontact").value.trim(),title=document.getElementById("adtitle").value.trim(),type=document.getElementById("adtype").value,url=document.getElementById("adurl").value.trim(),img=document.getElementById("adimage").value.trim(),duration=Number(document.getElementById("adduration").value),desc=document.getElementById("addesc").value.trim();if(!owner||!contact||!title||!desc){alert("أكمل الاسم ووسيلة التواصل والعنوان والتفاصيل.");return}if(url&&!validUrl(url)){alert("الرابط غير صحيح.");return}if(img&&!validUrl(img)){alert("رابط صورة الإعلان غير صحيح.");return}ads.push({owner,contact,title,type,url,img,duration,desc,status:"بانتظار المراجعة",createdAt:Date.now()});save();["adowner","adcontact","adtitle","adurl","adimage","addesc"].forEach(id=>document.getElementById(id).value="");alert("تم تسجيل طلب الإعلان محلياً. سيظهر داخل المنتجات بعد موافقة الإدارة وتأكيد الدفع.");}
-document.getElementById("search").addEventListener("input",renderAll);renderAll();
+
+let shopRequests=load("souqdz_shops",[]), affiliateRequests=load("souqdz_affiliates",[]), saleRecords=load("souqdz_sales",[]), incomeRecords=load("souqdz_income",[]);
+function saveMoney(){localStorage.setItem("souqdz_shops",JSON.stringify(shopRequests));localStorage.setItem("souqdz_affiliates",JSON.stringify(affiliateRequests));localStorage.setItem("souqdz_sales",JSON.stringify(saleRecords));localStorage.setItem("souqdz_income",JSON.stringify(incomeRecords))}
+function sendShopRequest(){const name=document.getElementById("shopname").value.trim(),plan=document.getElementById("shopplan").value,contact=document.getElementById("shopcontact").value.trim();if(!name||!contact){alert("أدخل اسم المتجر ورقم التواصل.");return}shopRequests.push({name,plan,contact,status:"بانتظار المراجعة",date:Date.now()});saveMoney();["shopname","shopcontact"].forEach(id=>document.getElementById(id).value="");alert("تم تسجيل طلب المتجر على هذا الجهاز.");renderAdmin()}
+function sendAffiliate(){const name=document.getElementById("affname").value.trim(),url=document.getElementById("afflink").value.trim(),contact=document.getElementById("affcontact").value.trim();if(!name||!contact||!validUrl(url)){alert("أدخل الاسم ورقم التواصل ورابطاً صحيحاً.");return}affiliateRequests.push({name,url,contact,status:"بانتظار المراجعة",date:Date.now()});saveMoney();["affname","afflink","affcontact"].forEach(id=>document.getElementById(id).value="");alert("تم تسجيل طلب الشراكة محلياً.");renderAdmin()}
+function recordSale(){const name=document.getElementById("saleproduct").value.trim(),total=Number(document.getElementById("saletotal").value),percent=Number(document.getElementById("salepercent").value);if(!name||total<1||percent<0||percent>100){alert("تحقق من اسم المنتج وقيمة البيع ونسبة العمولة.");return}saleRecords.push({name,total,percent,commission:Math.round(total*percent/100),date:Date.now()});saveMoney();document.getElementById("saleproduct").value="";document.getElementById("saletotal").value="";renderAdmin();alert("تم حساب العمولة وتسجيلها محلياً.")}
+function toggleAdmin(){document.getElementById("adminPanel").classList.toggle("open");renderAdmin()}
+function setRequestStatus(type,index,status){const arr=type==="ad"?ads:type==="shop"?shopRequests:affiliateRequests;if(!arr[index])return;arr[index].status=status;if(type==="ad"&&status==="مقبول"&&!arr[index].createdAt)arr[index].createdAt=Date.now();save();saveMoney();renderAll();renderAdmin()}
+function addIncome(){const type=document.getElementById("incomeType").value,amount=Number(document.getElementById("incomeAmount").value),note=document.getElementById("incomeNote").value.trim();if(amount<1){alert("أدخل مبلغاً صحيحاً.");return}incomeRecords.push({type,amount,note,date:Date.now()});saveMoney();document.getElementById("incomeAmount").value="";document.getElementById("incomeNote").value="";renderAdmin();alert("تم تسجيل الدخل على هذا الجهاز.")}
+function renderAdmin(){const el=id=>document.getElementById(id);if(!el("adminPanel"))return;el("statAds").textContent=ads.filter(a=>a.status==="بانتظار المراجعة").length;el("statShops").textContent=shopRequests.length;el("statAff").textContent=affiliateRequests.length;el("statSales").textContent=saleRecords.reduce((n,x)=>n+Number(x.commission||0),0).toLocaleString("ar-DZ")+" دج";
+const item=(x,actions)=>'<div class="admin-item"><b>'+esc(x.title||x.name||x.type)+'</b><div class="muted">'+esc(x.owner||x.contact||x.plan||x.url||"")+'</div><div class="smallnote">'+esc(x.desc||x.status||"")+'</div>'+actions+'</div>';
+el("adminAds").innerHTML=ads.length?ads.map((a,i)=>item(a,'<button class="approve" onclick="setRequestStatus(\'ad\','+i+',\'مقبول\')">قبول الإعلان</button><button class="reject" onclick="setRequestStatus(\'ad\','+i+',\'مرفوض\')">رفض</button>')).join(""):'<div class="muted">لا توجد طلبات إعلانات.</div>';
+el("adminShops").innerHTML=shopRequests.length?shopRequests.map((a,i)=>item(a,'<button class="approve" onclick="setRequestStatus(\'shop\','+i+',\'مقبول\')">قبول</button><button class="reject" onclick="setRequestStatus(\'shop\','+i+',\'مرفوض\')">رفض</button>')).join(""):'<div class="muted">لا توجد طلبات متاجر.</div>';
+el("adminAff").innerHTML=affiliateRequests.length?affiliateRequests.map((a,i)=>item(a,'<button class="approve" onclick="setRequestStatus(\'aff\','+i+',\'مقبول\')">قبول</button><button class="reject" onclick="setRequestStatus(\'aff\','+i+',\'مرفوض\')">رفض</button>')).join(""):'<div class="muted">لا توجد طلبات شركاء.</div>';
+el("adminSales").innerHTML=saleRecords.length?saleRecords.map(x=>item({name:x.name+" — عمولة "+x.commission+" دج",desc:"قيمة البيع "+x.total+" دج · النسبة "+x.percent+"%"},"")).join(""):'<div class="muted">لا توجد عمولات مسجلة.</div>';
+el("totalIncome").textContent=incomeRecords.reduce((n,x)=>n+Number(x.amount||0),0).toLocaleString("ar-DZ")+" دج";
+el("incomeList").innerHTML=incomeRecords.length?incomeRecords.map(x=>item({name:x.type+" — "+x.amount+" دج",desc:x.note||"دخل مسجل"},"")).join(""):'<div class="muted">لم تسجل أي إيرادات بعد.</div>'}
+
+document.getElementById("search").addEventListener("input",renderAll);renderAll();renderAdmin();
 </script></body></html>
