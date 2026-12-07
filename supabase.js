@@ -45,7 +45,7 @@
   async function refreshProducts() {
     const { data, error } = await db.from("products").select("*").eq("status","published").order("created_at",{ascending:false});
     if (error) { console.error("Products load:", error.message); return; }
-    window.products = (data || []).map(p => ({
+    products = (data || []).map(p => ({
       id: p.id, name: p.name, price: Number(p.price), cat: p.category,
       city: p.city, img: p.image_url || "", seller: "بائع مسجل"
     }));
