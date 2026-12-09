@@ -21,21 +21,45 @@
     const modal = document.getElementById("authModal");
     if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("modal-open"); }
   };
+  const friendlyAuthError = (message) => {
+    const m = String(message || "");
+    if (/Invalid login credentials/i.test(m)) return "البريد أو كلمة المرور غير صحيحة. إذا أنشأت الحساب للتو، افتح رسالة التأكيد في بريدك أولاً.";
+    if (/Email not confirmed/i.test(m)) return "لم يتم تأكيد البريد بعد. افتح رسالة Supabase واضغط رابط التأكيد، ثم حاول الدخول.";
+    if (/already registered|already been registered|User already registered/i.test(m)) return "هذا البريد مسجل مسبقاً. انتقل إلى تسجيل الدخول، ولا تنشئ حساباً جديداً.";
+    if (/Password should be at least/i.test(m)) return "كلمة المرور قصيرة؛ استخدم 8 أحرف على الأقل.";
+    if (/rate limit|too many requests/i.test(m)) return "محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.";
+    return m || "حدث خطأ غير معروف. أعد المحاولة.";
+  };
   window.signInSouq = async () => {
-    const email = document.getElementById("authEmail").value.trim();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
     const password = document.getElementById("authPassword").value;
     if (!email || !password) return status("أدخل البريد الإلكتروني وكلمة المرور.");
     status("جارٍ تسجيل الدخول...");
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    status(error ? "تعذر الدخول: " + error.message : "تم تسجيل الدخول بنجاح.");
+    try {
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return status("تعذر الدخول: " + friendlyAuthError(error.message));
+      status("تم تسجيل الدخول بنجاح.");
+      updateAuthUI(data.user);
+      window.closeAuthModal();
+    } catch (e) { status("تعذر الاتصال: " + friendlyAuthError(e.message)); }
   };
   window.signUpSouq = async () => {
-    const email = document.getElementById("authEmail").value.trim();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
     const password = document.getElementById("authPassword").value;
-    if (!email || password.length < 8) return status("أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.");
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 8)
+      return status("أدخل بريداً إلكترونياً صحيحاً وكلمة مرور من 8 أحرف على الأقل.");
     status("جارٍ إنشاء الحساب...");
-    const { error } = await db.auth.signUp({ email, password });
-    status(error ? "تعذر إنشاء الحساب: " + error.message : "تم إنشاء الحساب. افحص بريدك لتأكيده إذا طلب Supabase ذلك.");
+    try {
+      const { data, error } = await db.auth.signUp({ email, password });
+      if (error) return status("تعذر إنشاء الحساب: " + friendlyAuthError(error.message));
+      if (data.session) {
+        status("تم إنشاء الحساب وتسجيل الدخول بنجاح.");
+        updateAuthUI(data.user);
+        window.closeAuthModal();
+      } else {
+        status("تم إنشاء الحساب. افتح رسالة التأكيد في بريدك الإلكتروني، واضغط رابط التأكيد، ثم ارجع لتسجيل الدخول.");
+      }
+    } catch (e) { status("تعذر الاتصال: " + friendlyAuthError(e.message)); }
   };
   window.signOutSouq = async () => {
     const { error } = await db.auth.signOut();
