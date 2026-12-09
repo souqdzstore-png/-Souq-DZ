@@ -61,6 +61,17 @@
       }
     } catch (e) { status("تعذر الاتصال: " + friendlyAuthError(e.message)); }
   };
+  window.resetSouqPassword = async () => {
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    if (!email) return status("اكتب بريدك الإلكتروني أولاً، ثم اضغط نسيت كلمة المرور.");
+    status("جارٍ إرسال رابط استعادة كلمة المرور...");
+    try {
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      status(error ? "تعذر إرسال الرابط: " + friendlyAuthError(error.message) : "إذا كان البريد مسجلاً، ستصلك رسالة لاستعادة كلمة المرور. افحص الوارد والرسائل غير المرغوب فيها.");
+    } catch (e) { status("تعذر الاتصال: " + friendlyAuthError(e.message)); }
+  };
   window.signOutSouq = async () => {
     const { error } = await db.auth.signOut();
     status(error ? error.message : "تم تسجيل الخروج.");
